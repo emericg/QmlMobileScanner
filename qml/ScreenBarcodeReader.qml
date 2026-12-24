@@ -546,7 +546,7 @@ Loader {
                     }
                     Text {
                         id: fpsCounter
-                        text: utilsFpsMonitor.fps.toFixed(0) + " fps"
+                        text: FpsMonitor.fps.toFixed(0) + " fps"
                         color: "white"
                     }
                     Text {

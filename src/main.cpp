@@ -28,7 +28,6 @@
 #include <utils_app.h>
 #include <utils_screen.h>
 #include <utils_clipboard.h>
-#include <utils_fpsmonitor.h>
 
 #if defined(QMS_USE_QZXING)
 #include <QZXing>
@@ -46,8 +45,7 @@
 #include <QGuiApplication>
 #include <QIcon>
 #include <QQmlApplicationEngine>
-#include <QQmlContext>
-#include <QQuickWindow>
+#include <QQuickStyle>
 
 #if QT_CONFIG(permissions)
 #include <QPermissions>
@@ -81,6 +79,9 @@ int main(int argc, char *argv[])
     // Application icon
     app.setWindowIcon(QIcon(":/assets/logos/logo_black.svg"));
 
+    // Controls style (the Android package only contains this one, see build.gradle)
+    QQuickStyle::setStyle("Basic");
+
     // Init app components
     DatabaseManager *dbm = DatabaseManager::getInstance();
     if (!dbm) return EXIT_FAILURE;
@@ -96,7 +97,6 @@ int main(int argc, char *argv[])
 
     // QML engine
     QQmlApplicationEngine engine;
-    QQmlContext *engine_context = engine.rootContext();
 
 #if QT_CONFIG(permissions)
     if (qApp->checkPermission(QCameraPermission{}) != Qt::PermissionStatus::Granted) {
@@ -137,11 +137,6 @@ int main(int argc, char *argv[])
         qWarning() << "Cannot init QmlApplicationEngine!";
         return EXIT_FAILURE;
     }
-
-    // Setup FPS monitor
-    QQuickWindow *window = qobject_cast<QQuickWindow*>(engine.rootObjects().at(0));
-    FrameRateMonitor *utilsFpsMonitor = new FrameRateMonitor(window);
-    engine_context->setContextProperty("utilsFpsMonitor", utilsFpsMonitor);
 
 #if defined(Q_OS_ANDROID)
     QNativeInterface::QAndroidApplication::hideSplashScreen(333);

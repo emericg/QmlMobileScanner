@@ -99,7 +99,7 @@ Item {
                     anchors.verticalCenter: parent.verticalCenter
                     height: 16
 
-                    text: qsTr("Network access")
+                    text: qsTr("Internet access")
                     textFormat: Text.PlainText
                     wrapMode: Text.WordWrap
                     font.pixelSize: Theme.fontSizeContentBig
@@ -113,7 +113,7 @@ Item {
                 anchors.right: parent.right
                 anchors.rightMargin: 16
 
-                text: qsTr("Network access is used to try and interpret what the barcodes are.")
+                text: qsTr("Internet access is used to try and interpret what the barcodes are.")
                 textFormat: Text.PlainText
                 wrapMode: Text.WordWrap
                 color: Theme.colorSubText

@@ -55,9 +55,6 @@
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 
-	<key>NSHighResolutionCapable</key>
-	<true/>
-
 	<key>NSCameraUsageDescription</key>
 	<string>QmlMobileScanner uses camera for its barcode and QrCode scanner</string>
 </dict>
