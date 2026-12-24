@@ -223,7 +223,7 @@ void BarcodeQml::transformPosition(const QTransform &transform, bool mirrored, c
                             map(m_positionPixels.bottomRight()), map(m_positionPixels.bottomLeft())};
     }
 
-    // same as ZXing::Barcode::orientation()
+    // same as ZXing::Barcode::rotation()
     const QPointF centerLine = QPointF(m_positionPixels.topRight() + m_positionPixels.bottomRight()) -
                                QPointF(m_positionPixels.topLeft() + m_positionPixels.bottomLeft());
     m_orientation = centerLine.isNull() ? 0 :

@@ -171,6 +171,7 @@ if(USE_ZXINGCPP)
     # build zxing-cpp
     add_subdirectory(thirdparty/zxing-cpp)
     target_link_libraries(${PROJECT_NAME} PRIVATE ZXing)
+    set_target_properties(ZXing PROPERTIES AUTOMOC OFF) # ZXingQt.h needs Qt, but ZXing doesn't link to it
     target_compile_options(ZXing PRIVATE
         $<$<CXX_COMPILER_ID:GNU,Clang,AppleClang>:-Wno-deprecated-declarations>
         $<$<CXX_COMPILER_ID:MSVC>:/wd4996>)

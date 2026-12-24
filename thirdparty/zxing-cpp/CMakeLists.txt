@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.16)
+cmake_minimum_required(VERSION 3.21)
 
 project(ZXing)
 
@@ -16,6 +16,7 @@ option (ZXING_TEST_INSTALL "Test if the installed/public API works" OFF)
 option (ZXING_PYTHON_MODULE "Build the python module" OFF)
 set    (ZXING_DEPENDENCIES "AUTO" CACHE STRING "Fetch from github or use locally installed (AUTO/GITHUB/LOCAL)")
 option (ZXING_CLANG_TIDY "Enable clang-tidy analysis" OFF)
+option (ZXING_DOXYGEN "Enable doxygen documentation" OFF)
 
 if (WIN32 OR IOS)
     option (BUILD_SHARED_LIBS "Build and link as shared library" OFF)
@@ -78,7 +79,9 @@ set(CMAKE_INSTALL_RPATH_USE_LINK_PATH FALSE)
 set(CMAKE_INSTALL_RPATH "$<$<PLATFORM_ID:Darwin>:@loader_path/../lib>$<$<PLATFORM_ID:Linux>:$ORIGIN/../lib>")
 
 add_subdirectory (core)
-#add_subdirectory (docs)
+if (PROJECT_IS_TOP_LEVEL AND ZXING_DOXYGEN)
+    add_subdirectory (docs)
+endif()
 
 enable_testing()
 
@@ -116,6 +119,6 @@ endif()
 if (ZXING_PYTHON_MODULE)
     add_subdirectory (wrappers/python)
 endif()
-if (ZXING_C_API)
+if (ZXING_C_API AND ZXING_EXAMPLES)
     add_subdirectory (wrappers/c)
 endif()

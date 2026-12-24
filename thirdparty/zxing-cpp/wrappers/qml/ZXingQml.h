@@ -322,7 +322,7 @@ public:
         auto &pos = ZXing::Barcode::position();
         auto qp = [&pos, &origin](int i) { return QPoint(pos[i].x, pos[i].y) + origin; };
         m_positionPixels = {qp(0), qp(1), qp(2), qp(3)};
-        m_orientation = ZXing::Barcode::orientation();
+        m_orientation = ZXing::Barcode::rotation();
         m_mirrored = ZXing::Barcode::isMirrored();
 
         updatePositionNormalized(imageSize);

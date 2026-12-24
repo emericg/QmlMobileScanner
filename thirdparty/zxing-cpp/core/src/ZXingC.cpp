@@ -232,13 +232,16 @@ ZX_GETTER(char*, symbologyIdentifier, copy)
 ZX_GETTER(char*, sequenceId, copy)
 ZX_GETTER(ZXing_Position, position, transmute_cast<ZXing_Position>)
 
-ZX_GETTER(int, orientation,)
+ZX_GETTER(int, rotation,)
 ZX_GETTER(bool, hasECI,)
 ZX_GETTER(bool, isInverted,)
 ZX_GETTER(bool, isMirrored,)
 ZX_GETTER(int, lineCount,)
 ZX_GETTER(int, sequenceIndex,)
 ZX_GETTER(int, sequenceSize,)
+
+// Deprecated: Use ZXing_Barcode_rotation instead
+int ZXing_Barcode_orientation(const ZXing_Barcode* barcode) { return barcode->rotation(); }
 
 void ZXing_Barcode_delete(ZXing_Barcode* barcode)
 {
@@ -260,7 +263,9 @@ const ZXing_Barcode* ZXing_Barcodes_at(const ZXing_Barcodes* barcodes, int i)
 {
 	if (!barcodes || i < 0 || i >= Size(*barcodes))
 		return NULL;
-	return &(*barcodes)[i];
+
+	const auto& barcode = (*barcodes)[i];
+	return barcode.d ? &barcode : NULL;
 }
 
 ZXing_Barcode* ZXing_Barcodes_move(ZXing_Barcodes* barcodes, int i)
@@ -285,22 +290,21 @@ void ZXing_ReaderOptions_delete(ZXing_ReaderOptions* opts)
 	delete opts;
 }
 
-#define ZX_PROPERTY(TYPE, NAME, CAP_NAME) \
+#define ZX_PROPERTY(TYPE, NAME, CAP_NAME, TRANS) \
 	TYPE ZXing_ReaderOptions_get##CAP_NAME(const ZXing_ReaderOptions* opts) { return opts->NAME(); } \
-	void ZXing_ReaderOptions_set##CAP_NAME(ZXing_ReaderOptions* opts, TYPE NAME) { opts->NAME(NAME); }
+	void ZXing_ReaderOptions_set##CAP_NAME(ZXing_ReaderOptions* opts, TYPE NAME) { opts->NAME(TRANS(NAME)); }
 
-ZX_PROPERTY(bool, tryHarder, TryHarder)
-ZX_PROPERTY(bool, tryRotate, TryRotate)
-ZX_PROPERTY(bool, tryInvert, TryInvert)
-ZX_PROPERTY(bool, tryDownscale, TryDownscale)
-#ifdef ZXING_EXPERIMENTAL_API
-	ZX_PROPERTY(bool, tryDenoise, TryDenoise)
-#endif
-ZX_PROPERTY(bool, isPure, IsPure)
-ZX_PROPERTY(bool, validateOptionalChecksum, ValidateOptionalChecksum)
-ZX_PROPERTY(bool, returnErrors, ReturnErrors)
-ZX_PROPERTY(int, minLineCount, MinLineCount)
-ZX_PROPERTY(int, maxNumberOfSymbols, MaxNumberOfSymbols)
+ZX_PROPERTY(bool, tryHarder, TryHarder,)
+ZX_PROPERTY(bool, tryRotate, TryRotate,)
+ZX_PROPERTY(bool, tryInvert, TryInvert,)
+ZX_PROPERTY(bool, tryDownscale, TryDownscale,)
+ZX_PROPERTY(bool, tryDenoise, TryDenoise,)
+ZX_PROPERTY(bool, isPure, IsPure,)
+ZX_PROPERTY(bool, validateOptionalChecksum, ValidateOptionalChecksum,)
+ZX_PROPERTY(bool, returnErrors, ReturnErrors,)
+static auto clamp2uint8 = [](int v) { return std::clamp(v, 0, 255); };
+ZX_PROPERTY(int, minLineCount, MinLineCount, clamp2uint8)
+ZX_PROPERTY(int, maxNumberOfSymbols, MaxNumberOfSymbols, clamp2uint8)
 
 #undef ZX_PROPERTY
 
