@@ -40,14 +40,17 @@
         <file>lucide/location/navigation-2-off.svg</file>
         <file>lucide/location/navigation-2.svg</file>
         <file>lucide/location/navigation.svg</file>
-        <file>lucide/location/map-pin-off.svg</file>
         <file>lucide/location/map-pinned.svg</file>
+        <file>lucide/location/map-pin-off.svg</file>
         <file>lucide/location/map-pin.svg</file>
         <file>lucide/location/map.svg</file>
         <file>lucide/location/locate-off.svg</file>
         <file>lucide/location/locate-fixed.svg</file>
         <file>lucide/location/locate.svg</file>
+        <file>lucide/location/compass.svg</file>
 
+        <file>lucide/hardware/watch.svg</file>
+        <file>lucide/hardware/usb-c-port.svg</file>
         <file>lucide/hardware/unplug.svg</file>
         <file>lucide/hardware/tv-minimal.svg</file>
         <file>lucide/hardware/tv.svg</file>
@@ -73,10 +76,12 @@
         <file>lucide/hardware/hard-drive-upload.svg</file>
         <file>lucide/hardware/hard-drive-download.svg</file>
         <file>lucide/hardware/gpu.svg</file>
+        <file>lucide/hardware/gamepad-directional.svg</file>
         <file>lucide/hardware/gamepad-2.svg</file>
         <file>lucide/hardware/ethernet-port.svg</file>
         <file>lucide/hardware/cpu.svg</file>
         <file>lucide/hardware/circuit-board.svg</file>
+        <file>lucide/hardware/cassette-tape.svg</file>
         <file>lucide/hardware/cable.svg</file>
 
         <file>lucide/datetime/timer.svg</file>
@@ -97,6 +102,7 @@
 
         <file>lucide/zoom-out.svg</file>
         <file>lucide/zoom-in.svg</file>
+        <file>lucide/wrench.svg</file>
         <file>lucide/wifi-zero.svg</file>
         <file>lucide/wifi-off.svg</file>
         <file>lucide/wifi-low.svg</file>
@@ -105,7 +111,10 @@
         <file>lucide/upload.svg</file>
         <file>lucide/trash-2.svg</file>
         <file>lucide/trash.svg</file>
+        <file>lucide/tag-plus.svg</file>
         <file>lucide/tag.svg</file>
+        <file>lucide/star-plus.svg</file>
+        <file>lucide/star.svg</file>
         <file>lucide/squircle-dashed.svg</file>
         <file>lucide/squircle.svg</file>
         <file>lucide/square-x.svg</file>
@@ -144,25 +153,38 @@
         <file>lucide/settings.svg</file>
         <file>lucide/search-x.svg</file>
         <file>lucide/search.svg</file>
+        <file>lucide/scan-qr-code.svg</file>
         <file>lucide/scan-barcode.svg</file>
         <file>lucide/scan.svg</file>
         <file>lucide/scale-3d.svg</file>
         <file>lucide/save.svg</file>
         <file>lucide/ruler.svg</file>
+        <file>lucide/route.svg</file>
+        <file>lucide/radius.svg</file>
+        <file>lucide/radio-tower.svg</file>
+        <file>lucide/radio.svg</file>
+        <file>lucide/radiation.svg</file>
+        <file>lucide/radar.svg</file>
+        <file>lucide/qr-code.svg</file>
         <file>lucide/plus.svg</file>
         <file>lucide/play.svg</file>
         <file>lucide/plane-takeoff.svg</file>
         <file>lucide/plane-landing.svg</file>
         <file>lucide/pentagon.svg</file>
+        <file>lucide/pencil-line.svg</file>
         <file>lucide/pencil.svg</file>
+        <file>lucide/pen-line.svg</file>
         <file>lucide/pen.svg</file>
         <file>lucide/pause.svg</file>
+        <file>lucide/package-open.svg</file>
         <file>lucide/package.svg</file>
+        <file>lucide/orbit.svg</file>
         <file>lucide/octagon-x.svg</file>
         <file>lucide/octagon-pause.svg</file>
         <file>lucide/octagon-minus.svg</file>
         <file>lucide/octagon-alert.svg</file>
         <file>lucide/octagon.svg</file>
+        <file>lucide/music-4.svg</file>
         <file>lucide/move-3d.svg</file>
         <file>lucide/move.svg</file>
         <file>lucide/minus.svg</file>
@@ -184,34 +206,55 @@
         <file>lucide/list-filter.svg</file>
         <file>lucide/list.svg</file>
         <file>lucide/link-2.svg</file>
+        <file>lucide/link.svg</file>
         <file>lucide/life-buoy.svg</file>
-        <file>lucide/LICENSE</file>
         <file>lucide/layers-2.svg</file>
         <file>lucide/layers.svg</file>
+        <file>lucide/landmark.svg</file>
         <file>lucide/info.svg</file>
+        <file>lucide/id-card.svg</file>
+        <file>lucide/house.svg</file>
+        <file>lucide/hourglass.svg</file>
         <file>lucide/hexagon.svg</file>
+        <file>lucide/heart-plus.svg</file>
         <file>lucide/heart.svg</file>
         <file>lucide/grip-vertical.svg</file>
         <file>lucide/grip-horizontal.svg</file>
+        <file>lucide/graduation-cap.svg</file>
+        <file>lucide/goal.svg</file>
+        <file>lucide/globe.svg</file>
+        <file>lucide/glasses.svg</file>
+        <file>lucide/glass-water.svg</file>
+        <file>lucide/ghost.svg</file>
+        <file>lucide/germ.svg</file>
+        <file>lucide/gem.svg</file>
         <file>lucide/gauge.svg</file>
+        <file>lucide/galaxy.svg</file>
         <file>lucide/fullscreen.svg</file>
-        <file>lucide/folder-tree.svg</file>
         <file>lucide/folders.svg</file>
+        <file>lucide/folder-tree.svg</file>
         <file>lucide/folder-closed.svg</file>
         <file>lucide/folder.svg</file>
+        <file>lucide/flask-round.svg</file>
+        <file>lucide/flag.svg</file>
         <file>lucide/fingerprint.svg</file>
         <file>lucide/file-video-camera.svg</file>
         <file>lucide/file-audio.svg</file>
         <file>lucide/file.svg</file>
+        <file>lucide/eye.svg</file>
         <file>lucide/external-link.svg</file>
         <file>lucide/expand.svg</file>
         <file>lucide/eraser.svg</file>
         <file>lucide/ellipsis-vertical.svg</file>
         <file>lucide/ellipsis.svg</file>
+        <file>lucide/earth.svg</file>
+        <file>lucide/drafting-compass.svg</file>
         <file>lucide/download.svg</file>
+        <file>lucide/dna.svg</file>
         <file>lucide/creative-commons.svg</file>
         <file>lucide/copyright.svg</file>
         <file>lucide/copyleft.svg</file>
+        <file>lucide/clapperboard.svg</file>
         <file>lucide/circle-x.svg</file>
         <file>lucide/circle-user-round.svg</file>
         <file>lucide/circle-user.svg</file>
@@ -250,7 +293,10 @@
         <file>lucide/chevron-first.svg</file>
         <file>lucide/chevron-down.svg</file>
         <file>lucide/check.svg</file>
+        <file>lucide/chart-area.svg</file>
+        <file>lucide/bus.svg</file>
         <file>lucide/brain.svg</file>
+        <file>lucide/box.svg</file>
         <file>lucide/bookmark-x.svg</file>
         <file>lucide/bookmark-plus.svg</file>
         <file>lucide/bookmark-minus.svg</file>
@@ -266,6 +312,8 @@
         <file>lucide/badge-check.svg</file>
         <file>lucide/badge-alert.svg</file>
         <file>lucide/badge.svg</file>
+        <file>lucide/atom.svg</file>
+        <file>lucide/asterisk.svg</file>
         <file>lucide/arrow-up-right.svg</file>
         <file>lucide/arrow-up-left.svg</file>
         <file>lucide/arrow-up.svg</file>
@@ -275,5 +323,7 @@
         <file>lucide/arrow-down-right.svg</file>
         <file>lucide/arrow-down-left.svg</file>
         <file>lucide/arrow-down.svg</file>
+        <file>lucide/anchor.svg</file>
+        <file>lucide/amphora.svg</file>
     </qresource>
 </RCC>
