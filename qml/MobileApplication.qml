@@ -201,18 +201,17 @@ Window {
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.bottom: parent.bottom
-        anchors.bottomMargin: screenPaddingBottom
 
         focus: true
         Keys.onBackPressed: backAction()
 
         ScreenTutorial {
             id: screenTutorial
-            anchors.bottomMargin: screenPaddingBottom + screenPaddingNavbar
+            anchors.bottomMargin: Math.max(screenPaddingNavbar, screenPaddingBottom)
         }
         ScreenMainMenu {
             id: screenMainMenu
-            anchors.bottomMargin: screenPaddingBottom + screenPaddingNavbar
+            anchors.bottomMargin: Math.max(screenPaddingNavbar, screenPaddingBottom)
         }
 
         ScreenBarcodeReader {
@@ -220,28 +219,28 @@ Window {
         }
         ScreenBarcodeHistory {
             id: screenBarcodeHistory
-            anchors.bottomMargin: screenPaddingBottom + screenPaddingNavbar
+            anchors.bottomMargin: Math.max(screenPaddingNavbar, screenPaddingBottom)
         }
         ScreenBarcodeWriter {
             id: screenBarcodeWriter
-            anchors.bottomMargin: screenPaddingBottom + screenPaddingNavbar
+            anchors.bottomMargin: Math.max(screenPaddingNavbar, screenPaddingBottom)
         }
 
         ScreenSettings {
             id: screenSettings
-            anchors.bottomMargin: screenPaddingBottom + screenPaddingNavbar
+            anchors.bottomMargin: Math.max(screenPaddingNavbar, screenPaddingBottom)
         }
         ScreenAbout {
             id: screenAbout
-            anchors.bottomMargin: screenPaddingBottom + screenPaddingNavbar
+            anchors.bottomMargin: Math.max(screenPaddingNavbar, screenPaddingBottom)
         }
         ScreenAboutFormats {
             id: screenAboutFormats
-            anchors.bottomMargin: screenPaddingBottom + screenPaddingNavbar
+            anchors.bottomMargin: Math.max(screenPaddingNavbar, screenPaddingBottom)
         }
         MobilePermissions {
             id: screenAboutPermissions
-            anchors.bottomMargin: screenPaddingBottom + screenPaddingNavbar
+            anchors.bottomMargin: Math.max(screenPaddingNavbar, screenPaddingBottom)
         }
 
         // Initial state

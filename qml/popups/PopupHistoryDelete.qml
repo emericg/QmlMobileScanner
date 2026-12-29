@@ -12,7 +12,7 @@ Popup {
                           : ((appWindow.height / 2) - (height / 2))
 
     width: Theme.singleColumn ? appWindow.width : 720
-    height: columnContent.height + padding*2 + screenPaddingNavbar + screenPaddingBottom
+    height: columnContent.height + padding*2 + Math.max(screenPaddingNavbar, screenPaddingBottom)
     padding: Theme.componentMarginXL
     margins: 0
 
